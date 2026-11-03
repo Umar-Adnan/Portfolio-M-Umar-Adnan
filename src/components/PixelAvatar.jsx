@@ -1,12 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { RotateCcw, Sparkles, Shield, Terminal } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 
 export default function PixelAvatar() {
   const canvasRef = useRef(null);
+  const animFrameRef = useRef(null);
   const [isAssembled, setIsAssembled] = useState(false);
   const [progress, setProgress] = useState(0);
 
   const startAnimation = () => {
+    if (animFrameRef.current) {
+      cancelAnimationFrame(animFrameRef.current);
+    }
+
     setIsAssembled(false);
     setProgress(0);
 
@@ -23,7 +28,7 @@ export default function PixelAvatar() {
     };
     img.src = '/avatar.webp';
 
-    img.onload = () => {
+    const onImageLoaded = () => {
       const size = 320;
       canvas.width = size;
       canvas.height = size;
@@ -34,20 +39,22 @@ export default function PixelAvatar() {
       offscreen.height = size;
       const offCtx = offscreen.getContext('2d');
 
-      // Calculate square center crop from 682x1024
-      const srcW = img.naturalWidth;
-      const srcH = img.naturalHeight;
-      const cropSize = Math.min(srcW, srcH) * 0.88;
-      const cropX = (srcW - cropSize) / 2;
-      const cropY = (srcH - cropSize) * 0.42;
+      // Natural bounds in 682x1024 source:
+      // The portrait circle is centered at (srcW / 2 = 341, srcH / 2 = 512)
+      // Square crop covering the complete portrait circle, hair, glasses, and shirt collar:
+      const srcW = img.naturalWidth || 682;
+      const srcH = img.naturalHeight || 1024;
+      const cropSize = srcW;
+      const cropX = 0;
+      const cropY = (srcH - srcW) / 2; // 171
 
       offCtx.drawImage(img, cropX, cropY, cropSize, cropSize, 0, 0, size, size);
 
-      // Create circular mask that removes the outer gray outline
-      // Circle center: size/2, radius: size * 0.455 (just inside the gray ring)
+      // Circle center: size/2 = 160, radius: 152px
+      // Fits the full portrait (hair, glasses, neck, and shirt collar) with zero clipping
       const cx = size / 2;
       const cy = size / 2;
-      const radius = size * 0.455;
+      const radius = 152;
 
       const imgData = offCtx.getImageData(0, 0, size, size);
       const data = imgData.data;
@@ -55,6 +62,7 @@ export default function PixelAvatar() {
       // Extract grid of pixel blocks for authentic pixel-by-pixel assembly
       const blockSize = 4; // 4px pixel art chunks
       const blocks = [];
+      const maxDelay = 1800; // All blocks spawn by 1.8s
 
       for (let y = 0; y < size; y += blockSize) {
         for (let x = 0; x < size; x += blockSize) {
@@ -62,7 +70,7 @@ export default function PixelAvatar() {
           const dy = y + blockSize / 2 - cy;
           const dist = Math.sqrt(dx * dx + dy * dy);
 
-          // Only keep pixels inside the circle (gray outline on periphery is completely clipped out)
+          // Only keep pixels inside the circle
           if (dist <= radius) {
             const idx = (y * size + x) * 4;
             const r = data[idx];
@@ -71,10 +79,10 @@ export default function PixelAvatar() {
             const a = data[idx + 3];
 
             if (a > 30) {
-              // Check if pixel is gray border residue: if neutral gray near periphery, skip it
-              const isGray = Math.abs(r - g) < 18 && Math.abs(g - b) < 18 && r > 90 && r < 170;
-              if (dist > radius - 8 && isGray) {
-                continue; // Skip gray ring pixel
+              // Filter out the legacy gray circle ring on the perimeter
+              const isGray = Math.abs(r - g) < 15 && Math.abs(g - b) < 15 && r > 90 && r < 180;
+              if (dist > radius - 6 && isGray) {
+                continue;
               }
 
               blocks.push({
@@ -83,17 +91,17 @@ export default function PixelAvatar() {
                 r,
                 g,
                 b,
-                // Assign a randomized reveal time within 2.3 seconds
-                delay: Math.random() * 2000 + (y / size) * 400
+                // Spread unlock time across 0 to 1800ms
+                delay: Math.random() * (maxDelay - 300) + (y / size) * 300
               });
             }
           }
         }
       }
 
-      // Animate pixel by pixel over 2.4 seconds
+      // Animate pixel by pixel over 2.2 seconds
       const startTime = performance.now();
-      const duration = 2400; // 2.4 seconds total animation
+      const duration = 2200;
 
       const renderFrame = (now) => {
         const elapsed = now - startTime;
@@ -111,7 +119,7 @@ export default function PixelAvatar() {
         // Draw pixels that have unlocked
         blocks.forEach((block) => {
           if (elapsed >= block.delay) {
-            // Flash red for 150ms upon spawning, then show true color
+            // Flash red for 120ms upon spawning, then show true color
             const timeSinceSpawn = elapsed - block.delay;
             if (timeSinceSpawn < 120) {
               ctx.fillStyle = '#ff0033';
@@ -134,18 +142,52 @@ export default function PixelAvatar() {
         ctx.restore();
 
         if (currentProgress < 1) {
-          requestAnimationFrame(renderFrame);
+          animFrameRef.current = requestAnimationFrame(renderFrame);
         } else {
+          // Final frame: guarantee 100% of blocks are rendered in their true colors
+          ctx.clearRect(0, 0, size, size);
+          ctx.fillStyle = '#0a0a0d';
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          blocks.forEach((block) => {
+            ctx.fillStyle = `rgb(${block.r}, ${block.g}, ${block.b})`;
+            ctx.fillRect(block.x, block.y, blockSize, blockSize);
+          });
+
+          ctx.save();
+          ctx.strokeStyle = '#ff0033';
+          ctx.lineWidth = 3;
+          ctx.shadowColor = '#ff0033';
+          ctx.shadowBlur = 12;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius + 1, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
           setIsAssembled(true);
+          setProgress(100);
         }
       };
 
-      requestAnimationFrame(renderFrame);
+      animFrameRef.current = requestAnimationFrame(renderFrame);
     };
+
+    if (img.complete) {
+      onImageLoaded();
+    } else {
+      img.onload = onImageLoaded;
+    }
   };
 
   useEffect(() => {
     startAnimation();
+    return () => {
+      if (animFrameRef.current) {
+        cancelAnimationFrame(animFrameRef.current);
+      }
+    };
   }, []);
 
   return (
@@ -155,7 +197,8 @@ export default function PixelAvatar() {
       <div className="relative group">
         <canvas
           ref={canvasRef}
-          className="w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 block rounded-full"
+          style={{ imageRendering: 'pixelated' }}
+          className="w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 block rounded-full image-pixelated"
         />
 
         {/* Ambient Backlight Glow */}

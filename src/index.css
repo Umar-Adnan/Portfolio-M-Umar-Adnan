@@ -420,3 +420,13 @@ html, body, button, a, input, textarea, select {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* ==========================================================================
+   48. Crisp Pixel Art Rendering (Mobile High-DPI Display Optimization)
+   ========================================================================== */
+.image-pixelated {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
