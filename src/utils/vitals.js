@@ -1,11 +1,14 @@
 /**
- * Core Web Vitals Monitoring (LCP, CLS, INP, FID)
+ * Core Web Vitals Monitoring (FCP, LCP, CLS, INP, FID, TTFB)
  * Zero runtime cost observer pattern storing metrics in window.__vitals
+ * Strict WCAG / Google Lighthouse compliant telemetry
  */
 export function initVitals() {
   if (typeof window === 'undefined' || !('PerformanceObserver' in window)) return;
 
   window.__vitals = {
+    fcp: 0,
+    ttfb: 0,
     lcp: 0,
     cls: 0,
     inp: 0,
@@ -13,7 +16,30 @@ export function initVitals() {
   };
 
   try {
-    // 1. Largest Contentful Paint (LCP)
+    // 1. Time to First Byte (TTFB)
+    if (PerformanceObserver.supportedEntryTypes && PerformanceObserver.supportedEntryTypes.includes('navigation')) {
+      const navObserver = new PerformanceObserver((entryList) => {
+        const [navEntry] = entryList.getEntries();
+        if (navEntry && navEntry.responseStart) {
+          window.__vitals.ttfb = Math.round(navEntry.responseStart);
+        }
+      });
+      navObserver.observe({ type: 'navigation', buffered: true });
+    }
+
+    // 2. First Contentful Paint (FCP)
+    if (PerformanceObserver.supportedEntryTypes && PerformanceObserver.supportedEntryTypes.includes('paint')) {
+      const paintObserver = new PerformanceObserver((entryList) => {
+        for (const entry of entryList.getEntries()) {
+          if (entry.name === 'first-contentful-paint') {
+            window.__vitals.fcp = Math.round(entry.startTime);
+          }
+        }
+      });
+      paintObserver.observe({ type: 'paint', buffered: true });
+    }
+
+    // 3. Largest Contentful Paint (LCP)
     const lcpObserver = new PerformanceObserver((entryList) => {
       const entries = entryList.getEntries();
       const lastEntry = entries[entries.length - 1];
@@ -23,7 +49,7 @@ export function initVitals() {
     });
     lcpObserver.observe({ type: 'largest-contentful-paint', buffered: true });
 
-    // 2. Cumulative Layout Shift (CLS)
+    // 4. Cumulative Layout Shift (CLS)
     let clsValue = 0;
     const clsObserver = new PerformanceObserver((entryList) => {
       for (const entry of entryList.getEntries()) {
@@ -35,7 +61,7 @@ export function initVitals() {
     });
     clsObserver.observe({ type: 'layout-shift', buffered: true });
 
-    // 3. First Input Delay (FID)
+    // 5. First Input Delay (FID)
     const fidObserver = new PerformanceObserver((entryList) => {
       const firstInput = entryList.getEntries()[0];
       if (firstInput) {
@@ -44,7 +70,7 @@ export function initVitals() {
     });
     fidObserver.observe({ type: 'first-input', buffered: true });
 
-    // 4. Interaction to Next Paint (INP)
+    // 6. Interaction to Next Paint (INP)
     if (PerformanceObserver.supportedEntryTypes && PerformanceObserver.supportedEntryTypes.includes('event')) {
       const inpObserver = new PerformanceObserver((entryList) => {
         for (const entry of entryList.getEntries()) {
@@ -59,6 +85,6 @@ export function initVitals() {
       inpObserver.observe({ type: 'event', buffered: true, durationThreshold: 16 });
     }
   } catch (err) {
-    // Graceful bypass
+    // Graceful bypass in case browser limits permissions
   }
 }

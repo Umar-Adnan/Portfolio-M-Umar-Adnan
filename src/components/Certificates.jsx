@@ -24,6 +24,16 @@ export default function Certificates() {
     setSelectedCert(cert);
   };
 
+  // Sync modal-open body state & dispatch pause/resume for visual processes
+  useEffect(() => {
+    if (selectedCert) {
+      document.body.classList.add('modal-open');
+    } else {
+      document.body.classList.remove('modal-open');
+    }
+    window.dispatchEvent(new CustomEvent('portfolio-modal-toggle'));
+  }, [selectedCert]);
+
   useEffect(() => {
     if (!selectedCert) return;
 

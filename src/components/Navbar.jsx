@@ -59,9 +59,16 @@ export default function Navbar() {
       }
     };
 
+    let resizeScheduled = false;
     const handleResize = () => {
-      if (window.innerWidth >= 1024) {
-        setMobileMenuOpen(false);
+      if (!resizeScheduled) {
+        resizeScheduled = true;
+        requestAnimationFrame(() => {
+          if (window.innerWidth >= 1024) {
+            setMobileMenuOpen(false);
+          }
+          resizeScheduled = false;
+        });
       }
     };
 

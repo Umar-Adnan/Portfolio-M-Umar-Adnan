@@ -4,6 +4,7 @@ const STATIC_ASSETS = [
   '/index.html',
   '/favicon.svg',
   '/avatar.webp',
+  '/manifest.json',
   '/particles.min.js',
   '/particlesjs-config.json'
 ];

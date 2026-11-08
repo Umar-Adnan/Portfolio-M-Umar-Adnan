@@ -75,27 +75,33 @@ export default function ParticlesBackground() {
       }, 40);
     }
 
-    // 20. Lifecycle: Pause particle animation when tab is inactive to use 0% CPU
-    const handleVisibilityChange = () => {
+    // 20. Lifecycle: Pause particle animation when tab is inactive or modal is open (0% CPU/GPU)
+    const handlePauseOrResume = () => {
       try {
         if (window.pJSDom && window.pJSDom[0]?.pJS?.fn) {
           const pJS = window.pJSDom[0].pJS;
-          if (document.hidden) {
-            if (pJS.fn.drawAnimFrame) cancelAnimationFrame(pJS.fn.drawAnimFrame);
-          } else {
+          const shouldPause = document.hidden || document.body.classList.contains('modal-open');
+          if (shouldPause) {
+            if (pJS.fn.drawAnimFrame) {
+              cancelAnimationFrame(pJS.fn.drawAnimFrame);
+              pJS.fn.drawAnimFrame = null;
+            }
+          } else if (!pJS.fn.drawAnimFrame) {
             pJS.fn.drawAnimFrame = requestAnimationFrame(pJS.fn.vendors.draw);
           }
         }
       } catch (e) {}
     };
-    document.addEventListener('visibilitychange', handleVisibilityChange, { passive: true });
+    document.addEventListener('visibilitychange', handlePauseOrResume, { passive: true });
+    window.addEventListener('portfolio-modal-toggle', handlePauseOrResume, { passive: true });
 
     // 22. GPU Memory Cleanup on Unload
     window.addEventListener('beforeunload', cleanupParticles, { once: true });
 
     return () => {
       if (checkInterval) clearInterval(checkInterval);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      document.removeEventListener('visibilitychange', handlePauseOrResume);
+      window.removeEventListener('portfolio-modal-toggle', handlePauseOrResume);
       window.removeEventListener('beforeunload', cleanupParticles);
       cleanupParticles();
     };

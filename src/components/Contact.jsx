@@ -159,10 +159,17 @@ export default function Contact() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-mono text-zinc-400 mb-1.5">Your Name</label>
+                      <label htmlFor="contact-name" className="block text-xs font-mono text-zinc-400 mb-1.5">Your Name</label>
                       <input
+                        id="contact-name"
+                        name="name"
                         type="text"
                         required
+                        autoComplete="name"
+                        autoCorrect="off"
+                        autoCapitalize="words"
+                        spellCheck="false"
+                        enterKeyHint="next"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Hiring Manager"
@@ -170,10 +177,17 @@ export default function Contact() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-mono text-zinc-400 mb-1.5">Your Email</label>
+                      <label htmlFor="contact-email" className="block text-xs font-mono text-zinc-400 mb-1.5">Your Email</label>
                       <input
+                        id="contact-email"
+                        name="email"
                         type="email"
                         required
+                        autoComplete="email"
+                        autoCorrect="off"
+                        autoCapitalize="off"
+                        spellCheck="false"
+                        enterKeyHint="next"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="hiring@company.com"
@@ -183,10 +197,17 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono text-zinc-400 mb-1.5">Subject</label>
+                    <label htmlFor="contact-subject" className="block text-xs font-mono text-zinc-400 mb-1.5">Subject</label>
                     <input
+                      id="contact-subject"
+                      name="subject"
                       type="text"
                       required
+                      autoComplete="off"
+                      autoCorrect="off"
+                      autoCapitalize="sentences"
+                      spellCheck="false"
+                      enterKeyHint="next"
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       placeholder="Project Inquiry / Job Opportunity"
@@ -195,10 +216,17 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono text-zinc-400 mb-1.5">Message</label>
+                    <label htmlFor="contact-message" className="block text-xs font-mono text-zinc-400 mb-1.5">Message</label>
                     <textarea
+                      id="contact-message"
+                      name="message"
                       rows={4}
                       required
+                      autoComplete="off"
+                      autoCorrect="on"
+                      autoCapitalize="sentences"
+                      spellCheck="true"
+                      enterKeyHint="send"
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Hi Umar, I reviewed your portfolio and would like to discuss..."

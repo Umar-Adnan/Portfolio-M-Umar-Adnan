@@ -230,16 +230,21 @@ export default function KnowledgeGraph() {
       canvas.addEventListener('mousemove', handleMouseMove, { passive: true });
       canvas.addEventListener('mouseleave', handleMouseLeave, { passive: true });
 
-      // 20. Stop render loop when tab is hidden
-      const handleVisibilityChange = () => {
-        if (document.hidden) {
-          if (animationFrameId) cancelAnimationFrame(animationFrameId);
-        } else if (!isReducedMotion) {
+      // 20. Stop render loop when tab is hidden or modal is open (0% CPU/GPU)
+      const handlePauseOrResume = () => {
+        const shouldPause = document.hidden || document.body.classList.contains('modal-open');
+        if (shouldPause) {
+          if (animationFrameId) {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = null;
+          }
+        } else if (!isReducedMotion && !animationFrameId) {
           lastTime = performance.now();
           animationFrameId = requestAnimationFrame(render);
         }
       };
-      document.addEventListener('visibilitychange', handleVisibilityChange);
+      document.addEventListener('visibilitychange', handlePauseOrResume);
+      window.addEventListener('portfolio-modal-toggle', handlePauseOrResume);
 
       // 21. Context Loss & Recovery
       const handleContextLost = (e) => {
@@ -279,7 +284,8 @@ export default function KnowledgeGraph() {
         canvas.removeEventListener('mouseleave', handleMouseLeave);
         canvas.removeEventListener('contextlost', handleContextLost);
         canvas.removeEventListener('contextrestored', handleContextRestored);
-        document.removeEventListener('visibilitychange', handleVisibilityChange);
+        document.removeEventListener('visibilitychange', handlePauseOrResume);
+        window.removeEventListener('portfolio-modal-toggle', handlePauseOrResume);
         window.removeEventListener('orientationchange', handleOrientationChange);
         window.removeEventListener('resize', resize);
         window.removeEventListener('beforeunload', handleUnload);

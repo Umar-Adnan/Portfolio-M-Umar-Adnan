@@ -35,6 +35,16 @@ export default function App() {
     return () => window.removeEventListener('hashchange', checkHash);
   }, []);
 
+  // Sync modal-open body state & dispatch pause/resume for visual processes
+  useEffect(() => {
+    if (legalModal.isOpen) {
+      document.body.classList.add('modal-open');
+    } else {
+      document.body.classList.remove('modal-open');
+    }
+    window.dispatchEvent(new CustomEvent('portfolio-modal-toggle'));
+  }, [legalModal.isOpen]);
+
   if (is404) {
     return (
       <NotFound
@@ -64,7 +74,7 @@ export default function App() {
 
       <Navbar />
 
-      <main id="main-content" tabIndex="-1" role="main" className="relative z-10 focus:outline-none">
+      <main id="main-content" tabIndex="-1" role="main" aria-hidden={legalModal.isOpen ? "true" : undefined} className="relative z-10 focus:outline-none">
         <Hero />
         
         {/* About & Knowledge Graph */}
@@ -83,6 +93,7 @@ export default function App() {
       </main>
 
       <Footer
+        aria-hidden={legalModal.isOpen ? "true" : undefined}
         onOpenPrivacy={() => setLegalModal({ isOpen: true, type: 'privacy' })}
         onOpenTerms={() => setLegalModal({ isOpen: true, type: 'terms' })}
       />

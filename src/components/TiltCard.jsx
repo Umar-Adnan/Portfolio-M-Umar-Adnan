@@ -3,32 +3,49 @@ import React, { useRef } from 'react';
 /**
  * Ultra-high-performance 3D Tilt Card
  * - Zero React state updates on mousemove (direct DOM transforms via requestAnimationFrame)
- * - Skips entirely on low-end hardware, touch screens, and prefers-reduced-motion
- * - 120 FPS hardware-accelerated (will-change: transform)
+ * - Cached getBoundingClientRect to eliminate synchronous layout thrashing (forced reflow)
+ * - Skips entirely on low-end hardware, touch screens, modals open, and prefers-reduced-motion
+ * - 120 FPS hardware-accelerated (will-change: transform; transform: translateZ(0))
  * - Dynamic crimson specular glare follows cursor
  */
 export default function TiltCard({ children, className = '', maxTilt = 8, ...props }) {
   const cardRef = useRef(null);
   const glareRef = useRef(null);
+  const rectRef = useRef(null);
   const rafId = useRef(null);
 
+  const handleMouseEnter = () => {
+    if (cardRef.current) {
+      rectRef.current = cardRef.current.getBoundingClientRect();
+    }
+  };
+
   const handleMouseMove = (e) => {
-    // 28. Skip 3D tilt on low-end hardware, touch devices or reduced motion
+    // 28. Skip 3D tilt on low-end hardware, touch devices, reduced motion, or active modal
     const doc = document.documentElement;
-    if (doc.classList.contains('low-end') || doc.classList.contains('reduced-motion') || doc.classList.contains('touch-device')) {
+    if (
+      doc.classList.contains('low-end') ||
+      doc.classList.contains('reduced-motion') ||
+      doc.classList.contains('touch-device') ||
+      document.body.classList.contains('modal-open')
+    ) {
       return;
     }
 
     const card = cardRef.current;
     if (!card) return;
 
+    if (!rectRef.current) {
+      rectRef.current = card.getBoundingClientRect();
+    }
+
     if (rafId.current) return;
     const clientX = e.clientX;
     const clientY = e.clientY;
 
     rafId.current = requestAnimationFrame(() => {
-      if (!cardRef.current) return;
-      const rect = cardRef.current.getBoundingClientRect();
+      if (!cardRef.current || !rectRef.current) return;
+      const rect = rectRef.current;
       const x = clientX - rect.left;
       const y = clientY - rect.top;
 
@@ -49,6 +66,7 @@ export default function TiltCard({ children, className = '', maxTilt = 8, ...pro
   };
 
   const handleMouseLeave = () => {
+    rectRef.current = null;
     if (rafId.current) {
       cancelAnimationFrame(rafId.current);
       rafId.current = null;
@@ -64,6 +82,7 @@ export default function TiltCard({ children, className = '', maxTilt = 8, ...pro
   return (
     <div
       ref={cardRef}
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
