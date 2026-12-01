@@ -1,0 +1,10 @@
+services:
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: umar-portfolio:latest
+    container_name: umar-portfolio
+    ports:
+      - "8080:80"
+    restart: unless-stopped
