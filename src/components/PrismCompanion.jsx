@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import PrismGem from './PrismGem';
 import PrismChatDrawer from './PrismChatDrawer';
 
-const GEM_SIZE = 68;
+const GEM_SIZE = 84;
 const EDGE_MARGIN = 18;
 const TOP_SAFE = 76;
 const DRAG_THRESHOLD = 5;
@@ -181,7 +181,7 @@ export default function PrismCompanion() {
         }
       }
 
-      // 3. Smooth damped lerp cursor eye tracking clamped to ±5px
+      // 3. Ultra-fast eye cursor tracking clamped to ±5px
       if (eyeGroupRef.current) {
         const cx = s.pos.x + GEM_SIZE / 2;
         const cy = s.pos.y + GEM_SIZE / 2;
@@ -189,12 +189,12 @@ export default function PrismCompanion() {
         const dy = s.mouse.y - cy;
         const dist = Math.hypot(dx, dy) || 1;
         const maxOffset = 5;
-        const scale = Math.min(1, dist / 260);
+        const scale = Math.min(1, dist / 65);
         const targetEyeX = (dx / dist) * maxOffset * scale;
         const targetEyeY = (dy / dist) * maxOffset * scale;
 
-        s.eye.x += (targetEyeX - s.eye.x) * 0.15;
-        s.eye.y += (targetEyeY - s.eye.y) * 0.15;
+        s.eye.x += (targetEyeX - s.eye.x) * 0.72;
+        s.eye.y += (targetEyeY - s.eye.y) * 0.72;
 
         eyeGroupRef.current.style.transform = `translate3d(${s.eye.x.toFixed(2)}px, ${s.eye.y.toFixed(2)}px, 0)`;
       }

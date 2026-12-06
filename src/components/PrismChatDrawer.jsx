@@ -226,13 +226,13 @@ export default function PrismChatDrawer({
       height: panelHeight
     };
   } else {
-    const gemCenterX = anchorPos.x + 34;
-    const gemCenterY = anchorPos.y + 34;
+    const gemCenterX = anchorPos.x + 42;
+    const gemCenterY = anchorPos.y + 42;
     const openLeft = gemCenterX > viewport.w / 2;
     const openUp = gemCenterY > viewport.h / 2;
 
-    const rawLeft = openLeft ? anchorPos.x - panelWidth - 14 : anchorPos.x + 68 + 14;
-    const rawTop = openUp ? anchorPos.y + 68 - panelHeight : anchorPos.y;
+    const rawLeft = openLeft ? anchorPos.x - panelWidth - 14 : anchorPos.x + 84 + 14;
+    const rawTop = openUp ? anchorPos.y + 84 - panelHeight : anchorPos.y;
 
     const clampedLeft = Math.max(16, Math.min(viewport.w - panelWidth - 16, rawLeft));
     const clampedTop = Math.max(72, Math.min(viewport.h - panelHeight - 16, rawTop));
