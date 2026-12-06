@@ -1,65 +1,238 @@
 {
   "identity": {
     "name": "Muhammad Umar Adnan",
-    "shortName": "Umar Adnan",
+    "shortName": "M Umar Adnan",
     "role": "Full-Stack Developer & AI/ML Practitioner",
-    "education": "5th-semester BSCS student at University of Management and Technology (UMT), Lahore, Pakistan",
+    "subtitle": "Computer Science Student @ UMT | Full-Stack (MERN & RoR) | AI/ML Practitioner | YouTuber @ TeachmeROR",
+    "education": "5th-semester BSCS student at University of Management and Technology (UMT), Lahore, Punjab, Pakistan",
+    "location": "Lahore, Punjab, Pakistan",
+    "availability": "Open to Work (On-site • Hybrid • Remote) for Internships & Full-Time Roles",
+    "tagline": "Small steps every day lead to big results.",
+    "subtagline": "Code / Learn / Build",
+    "stats": {
+      "publicRepositories": "24+",
+      "certifications": 7,
+      "internshipsCompleted": 2,
+      "linkedInConnections": "500+"
+    },
     "campusRoles": [
       "Operations Team Member — UMT Inter AI Club",
       "IT Team Member — UMT Inter AI Club"
     ],
-    "github": "Umar-Adnan",
-    "githubUrl": "https://github.com/Umar-Adnan",
-    "email": "umaradnan2710@gmail.com",
-    "greeting": "Hi! I'm Umar's AI Twin. Ask me anything about my projects, skills, or background."
+    "contact": {
+      "email": "umaradnan2710@gmail.com",
+      "whatsapp": "0300 4262838 (+92 300 4262838)",
+      "github": "https://github.com/Umar-Adnan",
+      "githubHandle": "Umar-Adnan",
+      "linkedin": "https://www.linkedin.com/in/m-umar-adnan-a36515240/",
+      "youtube": "https://www.youtube.com/@teach_me_ror",
+      "youtubeChannel": "TeachmeROR (@teach_me_ror)"
+    },
+    "greeting": "Hi! I'm Umar's AI Twin. Ask me anything about my projects, internships, certifications, skills, or background."
   },
+  "creatorHub": {
+    "channelName": "TeachmeROR",
+    "handle": "@teach_me_ror",
+    "url": "https://www.youtube.com/@teach_me_ror",
+    "mission": "Demystifying Ruby on Rails, computer science fundamentals, and modern full-stack web architecture.",
+    "topics": [
+      {
+        "title": "Ruby on Rails Architecture",
+        "description": "MVC principles, Active Record, migrations, and clean routing workflows."
+      },
+      {
+        "title": "Full-Stack Development",
+        "description": "Bridging back-end Rails and modern responsive front-end interfaces."
+      },
+      {
+        "title": "Algorithms & Problem Solving",
+        "description": "Deconstructing core CS data structures and optimization techniques."
+      }
+    ]
+  },
+  "experience": [
+    {
+      "role": "FrontEnd Development Intern",
+      "company": "Demeta",
+      "location": "Remote / Hybrid",
+      "period": "Sep 2026",
+      "description": "Completed an intensive front-end internship delivering responsive, accessible web interfaces. Engineered modular UI components with modern CSS, Grid/Flexbox layouts, and cross-browser resilience.",
+      "skills": ["Front-End Development", "Responsive Design", "CSS3", "JavaScript", "UI Optimization"]
+    },
+    {
+      "role": "Python Programming Intern",
+      "company": "Afynix Digital",
+      "location": "Remote",
+      "period": "Jul 2026",
+      "description": "Engineered Python routines and data-handling scripts. Built foundational algorithms, handled dataset cleansing, and improved program fault-tolerance and modularity.",
+      "skills": ["Python", "Data Processing", "Automation", "Error Handling", "Clean Code"]
+    },
+    {
+      "role": "Tech Educator & Channel Lead",
+      "company": "TeachmeROR (YouTube)",
+      "location": "Lahore, Pakistan",
+      "period": "Ongoing",
+      "description": "Creating in-depth tutorial videos breaking down Ruby on Rails, web architecture, and full-stack development workflows to empower aspiring software engineers.",
+      "skills": ["Ruby on Rails", "Web Architecture", "Content Creation", "Developer Education"]
+    },
+    {
+      "role": "Operations & IT Teams Member",
+      "company": "UMT Inter AI Club",
+      "location": "UMT Lahore, Pakistan",
+      "period": "Ongoing",
+      "description": "Contributing to technical operations and IT initiatives for the university's AI community.",
+      "skills": ["Technical Operations", "IT Support", "AI Community"]
+    },
+    {
+      "role": "Community Welfare Volunteer",
+      "company": "Allah Wale Foundation (Allah Walay Trust - AWT)",
+      "location": "Lahore, Pakistan",
+      "period": "Dec 2025",
+      "description": "Participated in NGO training workshops, welfare distribution logistics, and community development seminars with Allah Walay Trust (AWT).",
+      "skills": ["Human Rights", "Public Outreach", "Event Coordination", "Leadership"]
+    }
+  ],
+  "certificates": [
+    {
+      "title": "Front-End Development Internship",
+      "issuer": "DeMeta",
+      "issueDate": "September 2026",
+      "credentialId": "DEMETA-FE-2026-904",
+      "skills": "Front-End Development, Responsive Design, CSS Flexbox & Grid, JavaScript"
+    },
+    {
+      "title": "Python Programming Internship",
+      "issuer": "Afynix Digital",
+      "issueDate": "July 2026",
+      "credentialId": "AFYNIX-PY-2026-782",
+      "skills": "Python Language, Scripting, Data Handling, Clean Code"
+    },
+    {
+      "title": "CSS Responsive Design: Flexbox & Grid",
+      "issuer": "Codecademy",
+      "issueDate": "August 2025",
+      "credentialId": "CA-CSS-FLEX-GRID",
+      "skills": "CSS Grid, Flexbox, Fluid Modern Layouts, Responsive UI"
+    },
+    {
+      "title": "Learn JavaScript Course",
+      "issuer": "Codecademy",
+      "issueDate": "August 2025",
+      "credentialId": "CA-JS-CORE-2025",
+      "skills": "ES6+, DOM Manipulation, Async/Await, Web APIs"
+    },
+    {
+      "title": "Learn CSS Course",
+      "issuer": "Codecademy",
+      "issueDate": "August 2025",
+      "credentialId": "CA-CSS-CORE-2025",
+      "skills": "CSS3, Box Model, Typography, Selectors, Visual Design"
+    },
+    {
+      "title": "Learn HTML Course",
+      "issuer": "Codecademy",
+      "issueDate": "August 2025",
+      "credentialId": "CA-HTML-CORE-2025",
+      "skills": "HTML5, Semantic Elements, Forms, Web Accessibility"
+    },
+    {
+      "title": "ENGLISH IMMERSION (SD-100)",
+      "issuer": "University of Management and Technology - UMT",
+      "issueDate": "October 2026",
+      "credentialId": "UMT-SD100-13931",
+      "skills": "Professional Technical Communication, Presentations, Executive Discourse"
+    }
+  ],
   "stack": {
-    "languages": ["C++", "Python", "JavaScript", "Rust", "Ruby", "HTML", "CSS"],
-    "frameworksAndLibraries": [
-      "Ruby on Rails (v8.1)",
-      "React 19",
-      "PyTorch",
-      "Scikit-learn",
-      "LlamaIndex",
-      "Pandas",
-      "NumPy",
-      "Matplotlib",
-      "Seaborn",
-      "Tailwind CSS"
+    "languages": [
+      "Python (Advanced)",
+      "JavaScript (Advanced)",
+      "C++ (Proficient)",
+      "Ruby (Proficient)",
+      "SQL (T-SQL/Postgres, Proficient)",
+      "TypeScript (Intermediate)",
+      "Rust",
+      "C (Foundational)",
+      "x86 Assembly (Academic)",
+      "HTML5 / CSS3"
     ],
-    "infrastructureAndTools": [
-      "Docker",
+    "webAndFullStack": [
+      "React 19 (Advanced)",
+      "Ruby on Rails v8.1 (Proficient)",
+      "Tailwind CSS v4/v3 (Expert)",
+      "Vite (Advanced)",
+      "REST APIs (Advanced)",
+      "Bootstrap 5 (Proficient)",
+      "Zustand / Redux (Intermediate)"
+    ],
+    "aiMlAndDataScience": [
+      "PyTorch (Deep Learning)",
+      "Scikit-Learn (Supervised & Unsupervised)",
+      "LlamaIndex (VectorStoreIndex / RAG)",
+      "Pandas (Data Wrangling & ETL)",
+      "NumPy (Numerical Arrays)",
+      "Seaborn & Matplotlib (Data Visualization)",
+      "PCA & K-Means (Clustering)"
+    ],
+    "databasesToolsAndSystems": [
+      "Git & GitHub / GitHub Actions",
+      "Docker & Nginx",
       "AWS EC2 (Ubuntu)",
-      "Git",
-      "GitHub Actions",
-      "Nginx",
-      "Vite"
+      "PostgreSQL & MySQL",
+      "Linux / Bash",
+      "Postman",
+      "VS Code & Vim",
+      "Figma"
     ]
   },
   "projects": [
     {
-      "name": "TravelMaster",
+      "name": "AI Calling Bot",
+      "category": "Flagship Web App",
+      "summary": "An AI-powered voice calling platform designed to scale outbound operations with real-time campaign tracking, interactive audio/transcript viewer, automated lead categorization, and compliance toggles.",
+      "highlights": ["React 19", "TypeScript", "Tailwind v4", "Zustand", "Vite", "AI Voice"],
+      "github": "https://github.com/Umar-Adnan/AI-Calling-Bot"
+    },
+    {
+      "name": "TravelMaster (Centralized Platform & Rails 8.1 Cloud App)",
       "category": "Full-Stack & Cloud",
-      "summary": "Ruby on Rails 8.1 web application deployed on a production AWS EC2 Ubuntu instance featuring Devise authentication and clean Action Pack architecture.",
-      "highlights": ["Ruby on Rails 8.1", "Devise Authentication", "Action Pack", "AWS EC2 (Ubuntu)"]
+      "summary": "Ruby on Rails 8.1 centralized travel and logistics web application deployed on a production AWS EC2 Ubuntu instance featuring Devise authentication, Action Pack architecture, destination routing, cost estimations, weather telemetry, and tourist crowd analytics.",
+      "highlights": ["Ruby on Rails 8.1", "Devise Authentication", "Action Pack", "AWS EC2 (Ubuntu)", "Route Planning", "Crowd Analysis"],
+      "github": "https://github.com/Umar-Adnan/Travel-Master"
+    },
+    {
+      "name": "Global Terrorism Impact Predictor (GTIP) / GTD ML & Analytics",
+      "category": "Supervised ML & Data Science",
+      "summary": "Dual-model ML pipeline and 4-panel dark-mode Exploratory Data Analysis dashboard across 111,000+ records. Uses Decision Trees to classify attack success and Linear Regression to predict casualty counts, plus K-Means/PCA clustering and Seaborn visualizations.",
+      "highlights": ["111,000+ records", "Decision Trees", "Linear Regression", "K-Means & PCA", "Seaborn & Pandas"],
+      "github": "https://github.com/Umar-Adnan/Machine-Learning-Supervised-"
+    },
+    {
+      "name": "Digital Wallet User Segmentation",
+      "category": "Unsupervised ML",
+      "summary": "Unsupervised clustering pipeline segmenting fintech digital wallet users using Principal Component Analysis (PCA) and K-Means clustering to autonomously discover authentic financial personas.",
+      "highlights": ["Python", "Scikit-Learn", "PCA", "K-Means", "NumPy", "Matplotlib"],
+      "github": "https://github.com/Umar-Adnan/Machine-Learning-Unsupervised-"
+    },
+    {
+      "name": "PyTorch Deep Learning Engineering & MNIST Handwritten Digit Classifier",
+      "category": "Deep Learning",
+      "summary": "PyTorch neural network (nn.Module, DataLoader, ReLU activations, CUDA hardware-accelerated training) achieving 96.92% test accuracy on MNIST with custom dark-theme prediction visualizations.",
+      "highlights": ["PyTorch", "96.92% Accuracy", "nn.Module & DataLoader", "CUDA Hardware Accel", "Tensors"],
+      "github": "https://github.com/Umar-Adnan/Artificial-Intelligence-Engineering"
+    },
+    {
+      "name": "DSA Solar MLM Hierarchy Engine",
+      "category": "Algorithms & C++",
+      "summary": "Tree-based solar network modeling member hierarchies, recruitment tracking, and trickle-up commissions. Implemented using custom BFS Queue and Max-Heap Priority Queue with strict OOP design.",
+      "highlights": ["C++", "Trees", "BFS Queue", "Max-Heap", "OOP"],
+      "github": "https://github.com/Umar-Adnan/DSA-Project-MLM-Solar-Distribution-With-Ponziness"
     },
     {
       "name": "Local Document Q&A & CSV Analyzer",
       "category": "AI & RAG",
       "summary": "Privacy-first local Retrieval-Augmented Generation (RAG) and statistical CSV analysis application built with LlamaIndex (VectorStoreIndex) and a local 1B parameter LLM.",
       "highlights": ["LlamaIndex", "VectorStoreIndex", "Local 1B LLM", "Statistical CSV Analysis"]
-    },
-    {
-      "name": "MNIST Handwritten Digit Classifier",
-      "category": "Deep Learning",
-      "summary": "PyTorch neural network (nn.Module, DataLoader, ReLU activations) achieving 96.92% test accuracy with custom dark-theme prediction visualizations.",
-      "highlights": ["PyTorch", "96.92% Accuracy", "nn.Module & DataLoader", "Dark-theme visualizations"]
-    },
-    {
-      "name": "Global Terrorism Database (GTD) ML & Analytics",
-      "category": "Data Science & ML",
-      "summary": "4-panel dark-mode Exploratory Data Analysis dashboard across 111,000+ records paired with Decision Tree, Linear Regression, and K-Means/PCA clustering pipelines.",
-      "highlights": ["111,000+ records", "4-panel dark-mode EDA", "Decision Tree & Linear Regression", "K-Means & PCA clustering"]
     },
     {
       "name": "Verified iPhone Marketplace Concept",
@@ -78,36 +251,36 @@
     {
       "id": "tech-stack",
       "title": "Core Tech Stack & Languages",
-      "subtitle": "C++, Python, JavaScript, Rust, PyTorch & Ruby on Rails",
+      "subtitle": "Python, C++, JavaScript, Rust, PyTorch & Ruby on Rails",
       "prompt": "Walk me through your core tech stack, languages, and infrastructure tools."
     },
     {
       "id": "ai-projects",
       "title": "Featured AI & ML Projects",
-      "subtitle": "MNIST Neural Net (96.92%), Local LlamaIndex RAG & GTD Analytics",
+      "subtitle": "AI Calling Bot, MNIST (96.92%), GTIP & Local LlamaIndex RAG",
       "prompt": "Tell me about your featured AI and Machine Learning projects."
     },
     {
-      "id": "cloud-deployments",
-      "title": "Full-Stack & Cloud Deployments",
-      "subtitle": "TravelMaster on AWS EC2, Docker & GitHub Actions",
-      "prompt": "How did you build and deploy TravelMaster and your cloud stack?"
+      "id": "experience-certs",
+      "title": "Internships & Certifications",
+      "subtitle": "Demeta, Afynix Digital, TeachmeROR & 7 Verified Credentials",
+      "prompt": "Tell me about your internships, work experience, and certifications."
     },
     {
       "id": "education-campus",
       "title": "Education & Campus Roles",
       "subtitle": "BSCS at UMT Lahore & UMT Inter AI Club",
-      "prompt": "Tell me about your BSCS degree at UMT Lahore and your role in the UMT Inter AI Club."
+      "prompt": "Tell me about your BSCS degree at UMT Lahore, TeachmeROR, and your campus roles."
     }
   ],
   "followUpChips": [
-    "Tell me about TravelMaster on AWS",
-    "How did MNIST hit 96.92%?",
-    "Explain your Local LlamaIndex RAG app",
-    "What do you do at UMT Inter AI Club?"
+    "Tell me about your internships",
+    "What is the AI Calling Bot?",
+    "List your 7 certifications",
+    "How can I contact you?"
   ],
   "offTopicFallbackChips": [
     "PyTorch MNIST Model (96.92%)",
-    "TravelMaster on AWS EC2"
+    "Internships & Experience"
   ]
 }
