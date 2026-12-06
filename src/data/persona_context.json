@@ -1,0 +1,113 @@
+{
+  "identity": {
+    "name": "Muhammad Umar Adnan",
+    "shortName": "Umar Adnan",
+    "role": "Full-Stack Developer & AI/ML Practitioner",
+    "education": "5th-semester BSCS student at University of Management and Technology (UMT), Lahore, Pakistan",
+    "campusRoles": [
+      "Operations Team Member — UMT Inter AI Club",
+      "IT Team Member — UMT Inter AI Club"
+    ],
+    "github": "Umar-Adnan",
+    "githubUrl": "https://github.com/Umar-Adnan",
+    "email": "umaradnan2710@gmail.com",
+    "greeting": "Hi! I'm Umar's AI Twin. Ask me anything about my projects, skills, or background."
+  },
+  "stack": {
+    "languages": ["C++", "Python", "JavaScript", "Rust", "Ruby", "HTML", "CSS"],
+    "frameworksAndLibraries": [
+      "Ruby on Rails (v8.1)",
+      "React 19",
+      "PyTorch",
+      "Scikit-learn",
+      "LlamaIndex",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Seaborn",
+      "Tailwind CSS"
+    ],
+    "infrastructureAndTools": [
+      "Docker",
+      "AWS EC2 (Ubuntu)",
+      "Git",
+      "GitHub Actions",
+      "Nginx",
+      "Vite"
+    ]
+  },
+  "projects": [
+    {
+      "name": "TravelMaster",
+      "category": "Full-Stack & Cloud",
+      "summary": "Ruby on Rails 8.1 web application deployed on a production AWS EC2 Ubuntu instance featuring Devise authentication and clean Action Pack architecture.",
+      "highlights": ["Ruby on Rails 8.1", "Devise Authentication", "Action Pack", "AWS EC2 (Ubuntu)"]
+    },
+    {
+      "name": "Local Document Q&A & CSV Analyzer",
+      "category": "AI & RAG",
+      "summary": "Privacy-first local Retrieval-Augmented Generation (RAG) and statistical CSV analysis application built with LlamaIndex (VectorStoreIndex) and a local 1B parameter LLM.",
+      "highlights": ["LlamaIndex", "VectorStoreIndex", "Local 1B LLM", "Statistical CSV Analysis"]
+    },
+    {
+      "name": "MNIST Handwritten Digit Classifier",
+      "category": "Deep Learning",
+      "summary": "PyTorch neural network (nn.Module, DataLoader, ReLU activations) achieving 96.92% test accuracy with custom dark-theme prediction visualizations.",
+      "highlights": ["PyTorch", "96.92% Accuracy", "nn.Module & DataLoader", "Dark-theme visualizations"]
+    },
+    {
+      "name": "Global Terrorism Database (GTD) ML & Analytics",
+      "category": "Data Science & ML",
+      "summary": "4-panel dark-mode Exploratory Data Analysis dashboard across 111,000+ records paired with Decision Tree, Linear Regression, and K-Means/PCA clustering pipelines.",
+      "highlights": ["111,000+ records", "4-panel dark-mode EDA", "Decision Tree & Linear Regression", "K-Means & PCA clustering"]
+    },
+    {
+      "name": "Verified iPhone Marketplace Concept",
+      "category": "Product Architecture",
+      "summary": "Innovation & Entrepreneurship product architecture for a trusted, inspected pre-owned Apple device marketplace tailored for Pakistan.",
+      "highlights": ["Inspection Workflow", "Trust & Escrow Architecture", "Pakistan Market Fit"]
+    },
+    {
+      "name": "C++ Bank Account Simulator",
+      "category": "Systems & OOP",
+      "summary": "Object-Oriented C++ system demonstrating abstract base classes, inheritance, runtime polymorphism, operator overloading, and friend functions.",
+      "highlights": ["Abstract Classes", "Polymorphism", "Operator Overloading", "Friend Functions"]
+    }
+  ],
+  "knowledgeCards": [
+    {
+      "id": "tech-stack",
+      "title": "Core Tech Stack & Languages",
+      "subtitle": "C++, Python, JavaScript, Rust, PyTorch & Ruby on Rails",
+      "prompt": "Walk me through your core tech stack, languages, and infrastructure tools."
+    },
+    {
+      "id": "ai-projects",
+      "title": "Featured AI & ML Projects",
+      "subtitle": "MNIST Neural Net (96.92%), Local LlamaIndex RAG & GTD Analytics",
+      "prompt": "Tell me about your featured AI and Machine Learning projects."
+    },
+    {
+      "id": "cloud-deployments",
+      "title": "Full-Stack & Cloud Deployments",
+      "subtitle": "TravelMaster on AWS EC2, Docker & GitHub Actions",
+      "prompt": "How did you build and deploy TravelMaster and your cloud stack?"
+    },
+    {
+      "id": "education-campus",
+      "title": "Education & Campus Roles",
+      "subtitle": "BSCS at UMT Lahore & UMT Inter AI Club",
+      "prompt": "Tell me about your BSCS degree at UMT Lahore and your role in the UMT Inter AI Club."
+    }
+  ],
+  "followUpChips": [
+    "Tell me about TravelMaster on AWS",
+    "How did MNIST hit 96.92%?",
+    "Explain your Local LlamaIndex RAG app",
+    "What do you do at UMT Inter AI Club?"
+  ],
+  "offTopicFallbackChips": [
+    "PyTorch MNIST Model (96.92%)",
+    "TravelMaster on AWS EC2"
+  ]
+}

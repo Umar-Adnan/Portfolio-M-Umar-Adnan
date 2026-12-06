@@ -56,7 +56,7 @@ def validate_all():
                 errors.append(f"JSON-LD error in block {idx+1}: {e}")
 
     # 2. Validate JSON files
-    json_files = ['vercel.json', 'package.json', 'public/manifest.json', 'public/particlesjs-config.json', 'src/data/particlesConfig.json']
+    json_files = ['vercel.json', 'package.json', 'public/manifest.json', 'public/particlesjs-config.json', 'src/data/particlesConfig.json', 'src/data/persona_context.json']
     for jf in json_files:
         if os.path.exists(jf):
             try:

@@ -16,6 +16,7 @@ import LegalModal from './components/LegalModal';
 import NotFound from './components/NotFound';
 import CustomCursor from './components/CustomCursor';
 import ParticlesBackground from './components/ParticlesBackground';
+import PrismCompanion from './components/PrismCompanion';
 import { initDynamicTitle } from './utils/dynamicTitle';
 
 export default function App() {
@@ -107,6 +108,8 @@ export default function App() {
         type={legalModal.type}
         onClose={() => setLegalModal({ isOpen: false, type: 'privacy' })}
       />
+
+      <PrismCompanion />
 
       <Analytics />
     </div>

@@ -481,3 +481,46 @@ html, body, button, a, input, textarea, select {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
+
+/* ==========================================================================
+   49. Prism Gem AI Companion Glow & Thinking Pulse
+   ========================================================================== */
+.prism-gem-shell {
+  contain: layout style;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.prism-gem-glow {
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.34) 0%, rgba(16, 185, 129, 0.14) 48%, rgba(0, 0, 0, 0) 74%);
+  filter: blur(10px);
+  opacity: 0.72;
+  transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .prism-gem-shell:hover .prism-gem-glow {
+    opacity: 1;
+    transform: scale(1.22);
+    filter: blur(13px);
+  }
+}
+
+@keyframes prismThinkingPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scaleY(0.68);
+  }
+}
+
+.prism-eyes-thinking {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: prismThinkingPulse 0.9s ease-in-out infinite;
+}
