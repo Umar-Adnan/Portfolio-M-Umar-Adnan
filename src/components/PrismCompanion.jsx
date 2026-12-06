@@ -31,6 +31,7 @@ function pickMarginWaypoint() {
 
 export default function PrismCompanion() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isHappyFlash, setIsHappyFlash] = useState(false);
   const [isDocked, setIsDocked] = useState(false);
   const [isStreaming, setIsStreaming] = useState(false);
   const [isOffTopic, setIsOffTopic] = useState(false);
@@ -44,10 +45,13 @@ export default function PrismCompanion() {
   const floatRef = useRef(null);
   const eyeGroupRef = useRef(null);
   const offTopicTimerRef = useRef(null);
+  const happyTimerRef = useRef(null);
 
   const stateRef = useRef({
     pos: { ...anchorPos },
+    vel: { x: 0, y: 0 },
     target: { ...anchorPos },
+    anchor: { ...anchorPos },
     eye: { x: 0, y: 0 },
     mouse: {
       x: typeof window !== 'undefined' ? window.innerWidth / 2 : 640,
@@ -58,17 +62,17 @@ export default function PrismCompanion() {
     isDragging: false,
     dragMoved: false,
     dragStart: { px: 0, py: 0, gx: 0, gy: 0 },
-    nextRoamAt: 0
+    nextRoamAt: 0,
+    phase: Math.random() * Math.PI * 2
   });
 
   stateRef.current.isOpen = isOpen;
   stateRef.current.isDocked = isDocked;
 
-  // Periodic natural blink when idle
+  // Periodic natural blink when eyes are in idle pill state
   useEffect(() => {
     let blinkTimeout;
     const interval = setInterval(() => {
-      if (stateRef.current.isOpen) return;
       setIsBlinking(true);
       blinkTimeout = setTimeout(() => setIsBlinking(false), 130);
     }, 4200);
@@ -78,10 +82,11 @@ export default function PrismCompanion() {
     };
   }, []);
 
-  // Cleanup off-topic timer
+  // Cleanup timers
   useEffect(() => {
     return () => {
       if (offTopicTimerRef.current) clearTimeout(offTopicTimerRef.current);
+      if (happyTimerRef.current) clearTimeout(happyTimerRef.current);
     };
   }, []);
 
@@ -122,15 +127,42 @@ export default function PrismCompanion() {
       }
 
       const s = stateRef.current;
+      const t = (now - startTime) / 1000;
 
-      // 1. Autonomous margin roaming (only when closed, not dragging, not docked, and motion allowed)
-      if (!s.isOpen && !s.isDragging && !s.isDocked && !prefersReducedMotion && !isLowEnd) {
-        if (now >= s.nextRoamAt) {
-          s.target = pickMarginWaypoint();
-          s.nextRoamAt = now + 5200 + Math.random() * 3200;
+      // 1. Organic, non-linear curved roaming (never straight lines)
+      if (!s.isDragging && !s.isDocked && !prefersReducedMotion && !isLowEnd) {
+        if (s.isOpen) {
+          // Gentle random curved hover near its open anchor
+          const hoverX = s.anchor.x + Math.sin(t * 0.85 + s.phase) * 9 + Math.cos(t * 0.41) * 5;
+          const hoverY = s.anchor.y + Math.cos(t * 0.72 + s.phase) * 8 + Math.sin(t * 0.49) * 5;
+          const clampedHover = clampPosition(hoverX, hoverY);
+          s.pos.x += (clampedHover.x - s.pos.x) * 0.04;
+          s.pos.y += (clampedHover.y - s.pos.y) * 0.04;
+        } else {
+          if (now >= s.nextRoamAt) {
+            s.target = pickMarginWaypoint();
+            s.nextRoamAt = now + 4800 + Math.random() * 3400;
+          }
+
+          // Curved steering force + multi-frequency perpendicular wave drift
+          const toTargetX = (s.target.x - s.pos.x) * 0.0022;
+          const toTargetY = (s.target.y - s.pos.y) * 0.0022;
+          const swirlX = Math.sin(t * 0.77 + s.phase) * 0.14 + Math.cos(t * 0.43) * 0.09;
+          const swirlY = Math.cos(t * 0.63 + s.phase) * 0.14 + Math.sin(t * 0.51) * 0.09;
+
+          s.vel.x = (s.vel.x + toTargetX + swirlX) * 0.94;
+          s.vel.y = (s.vel.y + toTargetY + swirlY) * 0.94;
+
+          const next = clampPosition(s.pos.x + s.vel.x, s.pos.y + s.vel.y);
+          // Bounce softly off viewport bounds if hit
+          if (next.x === EDGE_MARGIN || next.x >= window.innerWidth - GEM_SIZE - EDGE_MARGIN) {
+            s.vel.x *= -0.6;
+          }
+          if (next.y === TOP_SAFE || next.y >= window.innerHeight - GEM_SIZE - EDGE_MARGIN) {
+            s.vel.y *= -0.6;
+          }
+          s.pos = next;
         }
-        s.pos.x += (s.target.x - s.pos.x) * 0.018;
-        s.pos.y += (s.target.y - s.pos.y) * 0.018;
       }
 
       if (shellRef.current) {
@@ -220,11 +252,25 @@ export default function PrismCompanion() {
     s.dragMoved = false;
 
     if (wasDrag) {
+      s.vel = { x: 0, y: 0 };
+      s.anchor = { ...s.pos };
       s.nextRoamAt = performance.now() + 4500;
       setAnchorPos({ ...s.pos });
     } else {
+      s.vel = { x: 0, y: 0 };
+      s.anchor = { ...s.pos };
       setAnchorPos({ ...s.pos });
-      setIsOpen((prev) => !prev);
+      setIsOpen((prev) => {
+        const nextOpen = !prev;
+        if (nextOpen) {
+          setIsHappyFlash(true);
+          if (happyTimerRef.current) clearTimeout(happyTimerRef.current);
+          happyTimerRef.current = setTimeout(() => setIsHappyFlash(false), 550);
+        } else {
+          setIsHappyFlash(false);
+        }
+        return nextOpen;
+      });
     }
   };
 
@@ -235,6 +281,8 @@ export default function PrismCompanion() {
         const corner = clampPosition(window.innerWidth - GEM_SIZE - 24, window.innerHeight - GEM_SIZE - 24);
         stateRef.current.pos = corner;
         stateRef.current.target = corner;
+        stateRef.current.anchor = corner;
+        stateRef.current.vel = { x: 0, y: 0 };
         setAnchorPos(corner);
       } else {
         stateRef.current.nextRoamAt = performance.now() + 2000;
@@ -255,7 +303,7 @@ export default function PrismCompanion() {
     ? 'off_topic'
     : isStreaming
       ? 'thinking'
-      : isOpen
+      : isHappyFlash
         ? 'active'
         : 'idle';
 
