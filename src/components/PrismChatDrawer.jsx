@@ -436,7 +436,7 @@ export default function PrismChatDrawer({
             spellCheck="false"
             enterKeyHint="send"
             disabled={isStreaming}
-            className="flex-1 bg-transparent text-xs sm:text-[13px] text-white placeholder-zinc-500 focus:outline-none py-1"
+            className="prism-input flex-1 bg-transparent text-xs sm:text-[13px] text-white placeholder-zinc-500 focus:outline-none py-1"
           />
           <button
             type="submit"

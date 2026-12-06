@@ -494,18 +494,31 @@ html, body, button, a, input, textarea, select {
 }
 
 .prism-gem-glow {
-  background: radial-gradient(circle, rgba(239, 68, 68, 0.34) 0%, rgba(16, 185, 129, 0.14) 48%, rgba(0, 0, 0, 0) 74%);
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.28) 0%, rgba(16, 185, 129, 0.1) 50%, rgba(0, 0, 0, 0) 74%);
   filter: blur(10px);
-  opacity: 0.72;
-  transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+  opacity: 0.55;
+  transition: opacity 0.22s ease, transform 0.22s ease, filter 0.22s ease, background 0.22s ease;
+}
+
+.prism-gem-shell svg {
+  transition: filter 0.22s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .prism-gem-shell:hover .prism-gem-glow {
     opacity: 1;
-    transform: scale(1.22);
-    filter: blur(13px);
+    transform: scale(1.48);
+    filter: blur(14px);
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.8) 0%, rgba(220, 38, 38, 0.38) 45%, rgba(16, 185, 129, 0.18) 70%, rgba(0, 0, 0, 0) 82%);
   }
+
+  .prism-gem-shell:hover svg {
+    filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.85));
+  }
+}
+
+.prism-input:focus-visible {
+  outline: none !important;
 }
 
 @keyframes prismThinkingPulse {
